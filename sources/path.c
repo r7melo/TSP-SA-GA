@@ -5,7 +5,7 @@
 #include "tsp.h"
 #include "error.h"
 
-PATH *ConstructPath(TSP *tsp) {
+PATH *ConstructPath(const TSP *tsp) {
     PATH *path = malloc(sizeof(PATH));
     CHECK_ALLOC(path);
 
@@ -13,14 +13,14 @@ PATH *ConstructPath(TSP *tsp) {
     path->name[sizeof(path->name) - 1] = '\0';  
 
     path->dimension = tsp->dimension;
-    path->nodes_index = GenerateRandomPath(path->dimension);
+    path->nodes_index = GenerateRandomNodes(path->dimension);
     path->total_weight = CalculatePathTotalDist(tsp, path);
     
     return path;
 }
 
 
-int* GenerateRandomPath(int dimension) {
+int* GenerateRandomNodes(int dimension) {
     int *nodes_index = malloc(dimension * sizeof(int));
     CHECK_ALLOC(nodes_index);
 
@@ -51,7 +51,7 @@ int DistanceBetweenNodes(Node a, Node b) {
     return (int)ceil(sqrt(dx * dx + dy * dy));
 }
 
-int CalculatePathTotalDist(TSP *tsp, PATH *path) {
+int CalculatePathTotalDist(const TSP *tsp, PATH *path) {
     int total_dist = 0;
 
     for (size_t i = 0; i < path->dimension; i++)

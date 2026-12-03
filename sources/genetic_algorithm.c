@@ -7,6 +7,29 @@
 #define FALSE 0
 #define TRUE 1
 
+POPULATION *ConstructPopulation(const TSP *tsp, size_t pop_size) {
+    POPULATION *pop = malloc(sizeof(POPULATION));
+    CHECK_ALLOC(pop);
+
+    pop->paths = malloc(pop_size*sizeof(PATH*));
+    CHECK_ALLOC(pop->paths);
+
+    for (size_t i = 0; i < pop_size; i++)
+        pop->paths[i] = ConstructPath(tsp);
+    
+    
+    return pop;
+}
+
+POPULATION *DeconstructPopulation(POPULATION *population) {
+    for (size_t i = 0; i < population->pop_size; i++)
+    {
+        DeconstructPath(population->paths[i]);
+    }
+    free(population->paths);
+    free(population);
+}
+
 PATH *MutationInsert(PATH *path) {
     size_t n = path->dimension;
 
@@ -126,33 +149,61 @@ PATH *CrossoverGNX(const PATH *parent1, const PATH *parent2){
 
 
 PATH *GeneticAlgotithm(
-    TSP *tsp, 
-    const PATH *initial_path,
+    const TSP *tsp, 
     size_t pop_size,
     size_t epochs,
     float cut1,
     float cut2
 ) {
-    
-    tsp->dimension = 8;
 
-    PATH *parent1 = ConstructPath(tsp);
-    PATH *parent2 = ConstructPath(tsp);
+    POPULATION *pop = ConstructPopulation(tsp, pop_size);
+    PATH *best_path = pop->paths[0];
 
-    for (size_t i = 0; i < 8; i++)
+
+    for (size_t epoch = 0; epoch < epochs; epoch++)
     {
-        parent1->nodes_index[i] = i + 1;
-        parent2->nodes_index[i] = 8 - i;
+        int qtd_x_bons = 0;
+        int qtd_trocas_boas = 0;    
+        
+        for (size_t idx = 0; idx < pop_size; idx++)
+        {
+            size_t i1 = rand() % pop_size;
+            size_t i2 = rand() % (pop_size - 1);
+            if (i2 >= i1) i2++;
+
+            PATH *parent1 = pop->paths[i1];
+            PATH *parent2 = pop->paths[i2];
+
+            PATH *child = CrossoverOX(parent1, parent2, cut1, cut2);
+            
+            if (rand() % 100 < 10)
+                child = MutationRandom(child);
+            
+            child->total_weight = CalculatePathTotalDist(tsp, child);
+
+            // Estudo sobre o ORDER CROSSOVER
+            if(parent1->total_weight + parent2->total_weight > child->total_weight * 2) qtd_x_bons++;
+            
+            PATH *current_path = pop->paths[idx];
+            if (child->total_weight < current_path->total_weight)
+            {
+                DeconstructPath(current_path);
+                pop->paths[idx] = child;
+
+                qtd_trocas_boas++;
+            }
+            else {
+                DeconstructPath(child);
+            }
+
+            if (pop->paths[idx]->total_weight < best_path->total_weight)
+                best_path = pop->paths[idx];
+        }
+
+        PrintLog("%-5zu | Cruzamentos: %3d | Trocas: %3d | Melhor: %6d \n", epoch, qtd_x_bons, qtd_trocas_boas, best_path->total_weight);
     }
-
     
-
-    PATH *child = CrossoverOX(parent1, parent2, cut1, cut2);
-    
-    for (size_t i = 0; i < 8; i++)
-    {
-        PrintLog("[%d][%d]\t[%d]\n", parent1->nodes_index[i], parent2->nodes_index[i], child->nodes_index[i] );
-    }
-
-    return child;
+    best_path = PathCopy(best_path);
+    DeconstructPopulation(pop);
+    return best_path;
 }

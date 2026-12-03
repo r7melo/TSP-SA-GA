@@ -2,6 +2,14 @@
 
 #include "path.h"
 
+typedef struct {
+    PATH **paths;
+    size_t pop_size;
+} POPULATION;
+
+POPULATION *ConstructPopulation(const TSP *tsp, size_t pop_size);
+POPULATION *DeconstructPopulation(POPULATION *population);
+
 PATH *MutationInsert(PATH *path);
 PATH *MutationSwap(PATH *path);
 PATH *MutationRandom(PATH *path);
@@ -12,8 +20,7 @@ PATH *CrossoverPMX(const PATH *parent1, const PATH *parent2);
 PATH *CrossoverGNX(const PATH *parent1, const PATH *parent2);
 
 PATH *GeneticAlgotithm(
-    TSP *tsp, 
-    const PATH *initial_path,
+    const TSP *tsp,
     size_t pop_size,
     size_t epochs,
     float cut1,

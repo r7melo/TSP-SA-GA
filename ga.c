@@ -21,11 +21,8 @@ int main(int argc, char *argv[]) {
     TSP *tsp = ConstructTSP();
     ReadTSP(tsp, stdin);
 
-    PATH *path = ConstructPath(tsp);   
-
     PATH *best_path = GeneticAlgotithm(
         tsp,
-        path,
         POPULATION_SIZE,
         EPOCHS,
         AG_CUT1,
