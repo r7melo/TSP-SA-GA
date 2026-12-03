@@ -3,6 +3,7 @@
 #include "error.h"
 #include <string.h>
 #include "logger.h"
+#include <stdlib.h>
 
 
 PATH *InsertOperator(const PATH *path) {
