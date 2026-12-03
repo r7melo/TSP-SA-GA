@@ -22,7 +22,7 @@ gcc sa.c sources/*.c -Iheads -lm -o sa.exe
 ```
 
 ```
-gcc ag.c sources/*.c -Iheads -lm -o ag.exe
+gcc ga.c sources/*.c -Iheads -lm -o ga.exe
 ```
 
 ## Execucao
@@ -33,7 +33,7 @@ windows
 ```
 
 ```
-.\ag.exe < data\in\131.tsp > data\out\131.tsp.tour
+.\ga.exe < data\in\131.tsp > data\out\131.tsp.tour
 ```
 
 linux
@@ -42,7 +42,7 @@ linux
 ```
 
 ```
-./ag.exe < data/in/131.tsp > data/out/131.tsp.tour
+./ga.exe < data/in/131.tsp > data/out/131.tsp.tour
 ```
 
 ## Formato dos dados

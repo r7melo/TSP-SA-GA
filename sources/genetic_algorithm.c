@@ -122,3 +122,37 @@ PATH *CrossoverGNX(const PATH *parent1, const PATH *parent2){
     return child;
 }
 
+
+
+
+PATH *GeneticAlgotithm(
+    TSP *tsp, 
+    const PATH *initial_path,
+    size_t pop_size,
+    size_t epochs,
+    float cut1,
+    float cut2
+) {
+    
+    tsp->dimension = 8;
+
+    PATH *parent1 = ConstructPath(tsp);
+    PATH *parent2 = ConstructPath(tsp);
+
+    for (size_t i = 0; i < 8; i++)
+    {
+        parent1->nodes_index[i] = i + 1;
+        parent2->nodes_index[i] = 8 - i;
+    }
+
+    
+
+    PATH *child = CrossoverOX(parent1, parent2, cut1, cut2);
+    
+    for (size_t i = 0; i < 8; i++)
+    {
+        PrintLog("[%d][%d]\t[%d]\n", parent1->nodes_index[i], parent2->nodes_index[i], child->nodes_index[i] );
+    }
+
+    return child;
+}
