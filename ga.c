@@ -6,7 +6,6 @@
 #include "path.h"
 #include "genetic_algorithm.h"
 #include "logger.h"
-#include <string.h>
 
 #define POPULATION_SIZE     200
 #define EPOCHS              3000
@@ -14,18 +13,9 @@
 #define AG_CUT2             0.8
 
 
-
-static int ParseLogFlag(int argc, char *argv[]) {
-    for (int i = 1; i < argc; i++) 
-        if (strcmp(argv[i], "-log") == 0) 
-            return 1;
-    return 0;
-}
-
 int main(int argc, char *argv[]) {
     srand(time(NULL));
-
-    LogSetEnabled(ParseLogFlag(argc, argv));
+    EnableLogFromArgs(argc, argv);
 
     // LEITURA DO ARQUIVO
     TSP *tsp = ConstructTSP();

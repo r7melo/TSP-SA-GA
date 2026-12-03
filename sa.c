@@ -13,17 +13,10 @@
 #define SA_COOLING_RATE      0.993
 #define SA_MAX_ITER_PER_TEMP 500
 
-static int ParseLogFlag(int argc, char *argv[]) {
-    for (int i = 1; i < argc; i++) 
-        if (strcmp(argv[i], "-log") == 0) 
-            return 1;
-    return 0;
-}
 
 int main(int argc, char *argv[]) {
     srand(time(NULL));
-
-    LogSetEnabled(ParseLogFlag(argc, argv));
+    EnableLogFromArgs(argc, argv);
 
     // LEITURA DO ARQUIVO
     TSP *tsp = ConstructTSP();

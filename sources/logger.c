@@ -1,11 +1,14 @@
 #include "logger.h"
 #include <stdio.h>
 #include <stdarg.h>
+#include <string.h>
 
 static int g_log_enabled = 0;
 
-void LogSetEnabled(int enabled) {
-    g_log_enabled = enabled;
+void EnableLogFromArgs(int argc, char *argv[]) {
+    for (int i = 1; i < argc; i++) 
+        if (strcmp(argv[i], "-log") == 0) 
+            g_log_enabled = 1;
 }
 
 void PrintLog(const char *format, ...) {
