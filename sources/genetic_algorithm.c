@@ -176,7 +176,7 @@ PATH *GeneticAlgotithm(
 
             PATH *child = CrossoverOX(parent1, parent2, cut1, cut2);
             
-            if (rand() % 100 < 10)
+            if (rand() % 100 < 80)
                 child = MutationRandom(child);
             
             child->total_weight = CalculatePathTotalDist(tsp, child);
@@ -200,7 +200,7 @@ PATH *GeneticAlgotithm(
                 best_path = pop->paths[idx];
         }
 
-        PrintLog("%-5zu | Cruzamentos: %3d | Trocas: %3d | Melhor: %6d \n", epoch, qtd_x_bons, qtd_trocas_boas, best_path->total_weight);
+        PrintLog("%-5zu | Cruzamentos: %3d | Trocas: %3d | Melhor: %6d \n", epoch+1, qtd_x_bons, qtd_trocas_boas, best_path->total_weight);
     }
     
     best_path = PathCopy(best_path);
