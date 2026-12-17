@@ -88,8 +88,8 @@ run_task() {
     [[ -z "$custo" ]] && custo="N/A"
     [[ -z "$melhor" ]] && melhor="N/A"
 
-    if [[ "$melhor" != "N/A" && "$custo" != "N/A" && "$melhor" != "0" ]]; then
-        gap=$(awk -v c="$custo" -v m="$melhor" 'BEGIN { printf "%.4f", ((c - m) / m) * 100 }')
+    if [[ "$melhor" =~ ^[0-9]+(\.[0-9]+)?$ && "$custo" =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
+        gap=$(awk -v c="$custo" -v m="$melhor" 'BEGIN { if (m > 0) printf "%.4f", ((c - m) / m) * 100; else print "N/A" }')
     else
         gap="N/A"
     fi
