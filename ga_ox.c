@@ -4,8 +4,8 @@
 #include "tsp.h"
 #include "tour.h"
 #include "path.h"
-#include "genetic_algorithm_ox.h"
 #include "logger.h"
+#include "genetic_algorithm_ox.h"
 
 #define POPULATION_SIZE     200
 #define EPOCHS              3000

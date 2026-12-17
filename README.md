@@ -54,9 +54,24 @@ Simulated Annealing
 make sa-run IN=131
 ```
 
-Genetic Algorithm
+Genetic Algorithm OX
 ```
-make ga-run IN=131
+make ga-ox-run IN=131
+```
+
+Genetic Algorithm CX
+```
+make ga-cx-run IN=131
+```
+
+Genetic Algorithm GNX
+```
+make ga-gnx-run IN=131
+```
+
+Genetic Algorithm PMX
+```
+make ga-pmx-run IN=131
 ```
 
 - O valor **131** é referente a instância `131.tsp` da pasta `in`, logo pode ser alterado para qualquer outra instância.
