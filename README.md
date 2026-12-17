@@ -15,6 +15,21 @@ sudo apt install build-essential
 gcc --version
 ```
 
+## Instalar o gerenciador de projeto
+
+windows
+```
+winget install -e --id ezwinports.make
+make --version
+```
+
+linux
+```
+sudo apt update
+sudo apt install build-essential
+make --version
+```
+
 ## Compilacao
 
 ```

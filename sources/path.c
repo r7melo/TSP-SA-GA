@@ -53,13 +53,14 @@ int DistanceBetweenNodes(Node a, Node b) {
 
 int CalculatePathTotalDist(const TSP *tsp, PATH *path) {
     int total_dist = 0;
+    size_t dimension = path->dimension;
 
-    for (size_t i = 0; i < path->dimension; i++)
+    for (size_t i = 0; i < dimension; i++)
     {
         int index_node_1 = path->nodes_index[i];
         int index_node_2;
 
-        if (i+1 < path->dimension)
+        if (i+1 < dimension)
             index_node_2 = path->nodes_index[i+1];
         else
             index_node_2 = path->nodes_index[0];

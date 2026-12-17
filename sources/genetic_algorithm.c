@@ -21,7 +21,7 @@ POPULATION *ConstructPopulation(const TSP *tsp, size_t pop_size) {
     return pop;
 }
 
-POPULATION *DeconstructPopulation(POPULATION *population) {
+void DeconstructPopulation(POPULATION *population) {
     for (size_t i = 0; i < population->pop_size; i++)
     {
         DeconstructPath(population->paths[i]);
@@ -132,17 +132,29 @@ PATH *CrossoverOX(const PATH *parent1, const PATH *parent2, const float point1, 
 
 PATH *CrossoverCX(const PATH *parent1, const PATH *parent2){
     PATH *child = PathCopy(parent1);
-    return child;
+    PATH *child2 = PathCopy(parent2);
+    if (rand() % 2 == 0)
+        return child;
+    else
+        return child2;
 }
 
 PATH *CrossoverPMX(const PATH *parent1, const PATH *parent2){
     PATH *child = PathCopy(parent1);
-    return child;
+    PATH *child2 = PathCopy(parent2);
+    if (rand() % 2 == 0)
+        return child;
+    else
+        return child2;
 }
 
 PATH *CrossoverGNX(const PATH *parent1, const PATH *parent2){
     PATH *child = PathCopy(parent1);
-    return child;
+    PATH *child2 = PathCopy(parent2);
+    if (rand() % 2 == 0)
+        return child;
+    else
+        return child2;
 }
 
 

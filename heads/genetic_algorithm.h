@@ -8,7 +8,7 @@ typedef struct {
 } POPULATION;
 
 POPULATION *ConstructPopulation(const TSP *tsp, size_t pop_size);
-POPULATION *DeconstructPopulation(POPULATION *population);
+void DeconstructPopulation(POPULATION *population);
 
 PATH *MutationInsert(PATH *path);
 PATH *MutationSwap(PATH *path);

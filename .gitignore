@@ -11,6 +11,8 @@ data/system_info*.txt
 # Dados voláteis e resultados de benchmark
 data/out/*.*
 data/results*.csv
+data/out/*
+!data/out/_.tour
 
 # Logs e arquivos temporários
 *.log
