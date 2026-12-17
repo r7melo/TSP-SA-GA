@@ -6,7 +6,6 @@
 #include "path.h"
 #include "simulated_annealing.h"
 #include "logger.h"
-#include <string.h>
 
 #define SA_INITIAL_TEMP      1000.0
 #define SA_FINAL_TEMP        0.0001

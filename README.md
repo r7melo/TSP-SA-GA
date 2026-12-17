@@ -67,6 +67,8 @@ linux
 ./ga.exe < data/in/131.tsp > data/out/131.tsp.tour
 ```
 
+- Flag `-log` para mostrar a saída dos logs no terminal.
+
 ## Formato dos dados
 
 As entradas seguem o formato TSPLIB simplificado com coordenadas 2D:
