@@ -4,7 +4,7 @@
 #include "tsp.h"
 #include "tour.h"
 #include "path.h"
-#include "genetic_algorithm.h"
+#include "genetic_algorithm_ox.h"
 #include "logger.h"
 
 #define POPULATION_SIZE     200
@@ -21,7 +21,7 @@ int main(int argc, char *argv[]) {
     TSP *tsp = ConstructTSP();
     ReadTSP(tsp, stdin);
 
-    PATH *best_path = GeneticAlgotithm(
+    PATH *best_path = GeneticAlgorithmOX(
         tsp,
         POPULATION_SIZE,
         EPOCHS,
