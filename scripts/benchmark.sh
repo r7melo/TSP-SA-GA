@@ -32,7 +32,7 @@ ALGORITHMS=("sa" "ga-ox" "ga-cx" "ga-gnx" "ga-pmx")
 
 # Mapa numero -> melhor conhecido (remove pontos de milhar)
 declare -A MELHOR_MAP
-while IFS=',' read -r num tour _rest; do
+while IFS=',' read -r num _nome _gap _bound tour _fonte; do
     num="${num//\"/}"
     tour="${tour//\"/}"
     num="${num//[[:space:]]/}"
