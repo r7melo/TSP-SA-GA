@@ -13,3 +13,9 @@ sa:
 
 ga:
 	$(CC) $(CFLAGS) ga.c sources/genetic_algorithm.c $(COMMON) -o ga.exe $(LDFLAGS)
+
+sa-run:
+	.\sa.exe -log < data\in\$(IN).tsp > data\out\$(IN).tsp.tour
+
+ga-run:
+	.\ga.exe -log < data\in\$(IN).tsp > data\out\$(IN).tsp.tour

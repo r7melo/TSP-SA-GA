@@ -49,25 +49,17 @@ make ga
 
 ## Execucao
 
-windows
+Simulated Annealing
 ```
-.\sa.exe < data\in\131.tsp > data\out\131.tsp.tour
-```
-
-```
-.\ga.exe < data\in\131.tsp > data\out\131.tsp.tour
+make sa-run IN=131
 ```
 
-linux
+Genetic Algorithm
 ```
-./sa.exe < data/in/131.tsp > data/out/131.tsp.tour
-```
-
-```
-./ga.exe < data/in/131.tsp > data/out/131.tsp.tour
+make ga-run IN=131
 ```
 
-- Flag `-log` para mostrar a saída dos logs no terminal.
+- O valor **131** é referente a instância `131.tsp` da pasta `in`, logo pode ser alterado para qualquer outra instância.
 
 ## Formato dos dados
 
