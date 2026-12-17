@@ -8,6 +8,6 @@ PATH *GeneticAlgorithmPMX(
     const TSP *tsp,
     size_t pop_size,
     size_t epochs,
-    float cut1,
-    float cut2
+    float point1,
+    float point2
 );

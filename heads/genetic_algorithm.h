@@ -16,5 +16,5 @@ PATH *MutationRandom(PATH *path);
 
 PATH *CrossoverOX(const PATH *parent1, const PATH *parent2, const float point1, const float point2);
 PATH *CrossoverCX(const PATH *parent1, const PATH *parent2);
-PATH *CrossoverPMX(const PATH *parent1, const PATH *parent2);
+PATH *CrossoverPMX(const PATH *parent1, const PATH *parent2, float point1, float point2);
 PATH *CrossoverGNX(const PATH *parent1, const PATH *parent2, float *points, size_t num_points);

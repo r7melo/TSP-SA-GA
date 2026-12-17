@@ -159,13 +159,45 @@ PATH *CrossoverCX(const PATH *parent1, const PATH *parent2){
     return child;    
 }
 
-PATH *CrossoverPMX(const PATH *parent1, const PATH *parent2){
-    PATH *child = PathCopy(parent1);
-    PATH *child2 = PathCopy(parent2);
-    if (rand() % 2 == 0)
-        return child;
-    else
-        return child2;
+int is_present_in_array(int *array, size_t size, int value) {
+    for (size_t i = 0; i < size; i++) {
+        if (array[i] == value) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+PATH *CrossoverPMX(const PATH *parent1, const PATH *parent2, float point1, float point2){
+    
+    size_t N = (size_t) parent1->dimension;
+    size_t cut1 = (size_t)(point1 * N);
+    size_t cut2 = (size_t)(point2 * N);
+
+    PATH *child = PathCopyPartial(parent1, cut1, cut2);
+    
+    // Tabela de mapeamento
+    size_t mapping_table[N];
+    for (size_t i = 0; i < N; i++)
+        mapping_table[parent1->nodes_index[i]] = parent2->nodes_index[i];
+
+    // Preenche os genes restantes do filho
+    for (size_t i = 0; i < N; i++)
+    {
+        if (cut1 <= i && i < cut2)
+            continue;
+
+        int gene = parent2->nodes_index[i];
+
+        // Resolve conflitos usando a tabela de mapeamento
+        while (is_present_in_array(child->nodes_index + cut1, cut2 - cut1, gene)) {
+            gene = mapping_table[gene];
+        }
+
+        child->nodes_index[i] = gene;
+    }
+
+    return child;
 }
 
 void fill_segment(
