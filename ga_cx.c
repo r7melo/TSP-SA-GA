@@ -24,9 +24,7 @@ int main(int argc, char *argv[]) {
     PATH *best_path = GeneticAlgorithmCX(
         tsp,
         POPULATION_SIZE,
-        EPOCHS,
-        AG_CUT1,
-        AG_CUT2
+        EPOCHS
     );
 
     // MONTANDO O ARQUIVO

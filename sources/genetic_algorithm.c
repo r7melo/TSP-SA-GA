@@ -132,12 +132,31 @@ PATH *CrossoverOX(const PATH *parent1, const PATH *parent2, const float point1, 
 
 
 PATH *CrossoverCX(const PATH *parent1, const PATH *parent2){
-    PATH *child = PathCopy(parent1);
-    PATH *child2 = PathCopy(parent2);
-    if (rand() % 2 == 0)
-        return child;
-    else
-        return child2;
+    PATH *child = PathCopyVoid(parent1);
+    
+    size_t N = (size_t) parent1->dimension;
+    memset(child->nodes_index, -1, N * sizeof(int));
+
+
+    int *pos_edge_parent1 = malloc(N * sizeof(int));
+    CHECK_ALLOC(pos_edge_parent1);
+    for (size_t i = 0; i < N; i++)
+        pos_edge_parent1[parent1->nodes_index[i]] = i;
+
+    size_t idx = 0;
+    while (child->nodes_index[idx] == -1)
+    {
+        child->nodes_index[idx] = parent1->nodes_index[idx];
+        idx = pos_edge_parent1[parent2->nodes_index[idx]];
+    }
+
+    for (size_t i = 0; i < N; i++)
+    {
+        if (child->nodes_index[i] == -1)
+            child->nodes_index[i] = parent2->nodes_index[i];
+    }
+
+    return child;    
 }
 
 PATH *CrossoverPMX(const PATH *parent1, const PATH *parent2){
