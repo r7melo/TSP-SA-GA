@@ -32,12 +32,19 @@ make --version
 
 ## Compilacao
 
+Compilar ambos:
 ```
-gcc sa.c sources/*.c -Iheads -lm -o sa.exe
+make
 ```
 
+Compilar apenas o Simulated Annealing:
 ```
-gcc ga.c sources/*.c -Iheads -lm -o ga.exe
+make sa
+```
+
+Compilar apenas o Genetic Algorithm:
+```
+make ga
 ```
 
 ## Execucao
