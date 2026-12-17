@@ -8,6 +8,6 @@ PATH *GeneticAlgorithmGNX(
     const TSP *tsp,
     size_t pop_size,
     size_t epochs,
-    float cut1,
-    float cut2
+    float *points, 
+    size_t num_points
 );

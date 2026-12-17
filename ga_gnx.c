@@ -9,8 +9,8 @@
 
 #define POPULATION_SIZE     200
 #define EPOCHS              3000
-#define AG_CUT1             0.4
-#define AG_CUT2             0.8
+#define POINTS              (float[]){0.4, 0.6, 0.8}
+#define NUM_POINTS          3
 
 
 int main(int argc, char *argv[]) {
@@ -25,8 +25,8 @@ int main(int argc, char *argv[]) {
         tsp,
         POPULATION_SIZE,
         EPOCHS,
-        AG_CUT1,
-        AG_CUT2
+        POINTS,
+        NUM_POINTS
     );
 
     // MONTANDO O ARQUIVO

@@ -168,12 +168,114 @@ PATH *CrossoverPMX(const PATH *parent1, const PATH *parent2){
         return child2;
 }
 
-PATH *CrossoverGNX(const PATH *parent1, const PATH *parent2){
-    PATH *child = PathCopy(parent1);
-    PATH *child2 = PathCopy(parent2);
-    if (rand() % 2 == 0)
-        return child;
-    else
-        return child2;
+void FillSegment(
+    PATH *child,
+    const PATH *parent1,
+    const PATH *parent2,
+    const size_t *slices,
+    const size_t *parent_segments,
+    size_t num_segments,
+    int *presents
+) {
+    for (size_t segment = 0; segment < num_segments; segment++)
+    {
+        size_t start = slices[segment * 2];
+        size_t end = slices[segment * 2 + 1];
+
+        const PATH *parent = (parent_segments[segment] == 0) ? parent1 : parent2;
+
+        for (size_t i = start; i < end; i++)
+        {
+            if (child->nodes_index[i] != -1)
+                continue;
+
+            int gene = parent->nodes_index[i];
+
+            if (!presents[gene]) {
+                child->nodes_index[i] = gene;
+                presents[gene] = 1;
+            }
+        }
+    }
 }
 
+PATH *CrossoverGNX(const PATH *parent1, const PATH *parent2, float *points, size_t num_points) {
+    size_t N = parent1->dimension;
+    size_t num_segments = num_points + 1;
+
+    // Define pontos de corte
+    size_t cuts[num_points + 2];
+    cuts[0] = 0;
+    cuts[num_points + 1] = N;
+    for (size_t i = 1; i <= num_points; i++)
+        cuts[i] = (size_t)(points[i - 1] * N);
+
+    // Define as fatias de cortes
+    size_t *slices = malloc(2 * num_segments * sizeof(size_t));
+    CHECK_ALLOC(slices);
+    for (size_t i = 0; i < num_segments; i++)
+    {
+        slices[i * 2] = cuts[i];
+        slices[i * 2 + 1] = cuts[i + 1];
+    }
+
+    // Define o segmento de cada fase
+    size_t *parent_segments_step_1 = malloc(num_segments * sizeof(size_t));
+    CHECK_ALLOC(parent_segments_step_1);
+    size_t *parent_segments_step_2 = malloc(num_segments * sizeof(size_t));
+    CHECK_ALLOC(parent_segments_step_2);
+
+    for (size_t i = 0; i < num_segments; i++)
+    {
+        int rand_val = rand() % 2;
+        parent_segments_step_1[i] = rand_val;
+        parent_segments_step_2[i] = 1 - rand_val;
+    }
+
+    // Montando o filho
+    PATH *child = PathCopyVoid(parent1);
+    memset(child->nodes_index, -1, N * sizeof(int));
+
+    int *presents = calloc(N, sizeof(int));
+    CHECK_ALLOC(presents);
+
+    // Fase 1: Transferência direta dos segmentos
+    FillSegment(child, parent1, parent2, slices, parent_segments_step_1, num_segments, presents);
+
+    // Fase 2: Segmentos alternativos por lacunas
+    FillSegment(child, parent1, parent2, slices, parent_segments_step_2, num_segments, presents);
+
+    // Fase 3: Reparo aleatório das lacunas
+    int elements_to_fill[N];
+    size_t fill_count = 0;
+    for (size_t gene = 0; gene < N; gene++)
+    {
+        if (presents[gene] == 0)
+            elements_to_fill[fill_count++] = (int)gene;
+    }
+
+    if (fill_count > 0)
+    {
+        for (size_t i = fill_count - 1; i > 0; i--)
+        {
+            size_t r = rand() % (i + 1);
+            int temp = elements_to_fill[i];
+            elements_to_fill[i] = elements_to_fill[r];
+            elements_to_fill[r] = temp;
+        }
+
+        size_t idx_fill = 0;
+        for (size_t i = 0; i < N; i++)
+        {
+            if (child->nodes_index[i] == -1)
+                child->nodes_index[i] = elements_to_fill[idx_fill++];
+        }
+    }
+
+    free(slices);
+    free(parent_segments_step_1);
+    free(parent_segments_step_2);
+    free(presents);
+
+    return child;
+}

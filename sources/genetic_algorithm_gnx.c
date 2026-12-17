@@ -7,13 +7,12 @@ PATH *GeneticAlgorithmGNX(
     const TSP *tsp,
     size_t pop_size,
     size_t epochs,
-    float cut1,
-    float cut2
+    float *points,
+    size_t num_points
 ) {
 
     POPULATION *pop = ConstructPopulation(tsp, pop_size);
     PATH *best_path = pop->paths[0];
-
 
     for (size_t epoch = 0; epoch < epochs; epoch++)
     {
@@ -29,7 +28,7 @@ PATH *GeneticAlgorithmGNX(
             PATH *parent1 = pop->paths[i1];
             PATH *parent2 = pop->paths[i2];
 
-            PATH *child = CrossoverOX(parent1, parent2, cut1, cut2);
+            PATH *child = CrossoverGNX(parent1, parent2, points, num_points);
             
             if (rand() % 100 < 80)
                 child = MutationRandom(child);
