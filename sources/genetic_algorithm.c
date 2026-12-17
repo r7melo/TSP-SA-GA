@@ -168,7 +168,7 @@ PATH *CrossoverPMX(const PATH *parent1, const PATH *parent2){
         return child2;
 }
 
-void FillSegment(
+void fill_segment(
     PATH *child,
     const PATH *parent1,
     const PATH *parent2,
@@ -240,10 +240,10 @@ PATH *CrossoverGNX(const PATH *parent1, const PATH *parent2, float *points, size
     CHECK_ALLOC(presents);
 
     // Fase 1: Transferência direta dos segmentos
-    FillSegment(child, parent1, parent2, slices, parent_segments_step_1, num_segments, presents);
+    fill_segment(child, parent1, parent2, slices, parent_segments_step_1, num_segments, presents);
 
     // Fase 2: Segmentos alternativos por lacunas
-    FillSegment(child, parent1, parent2, slices, parent_segments_step_2, num_segments, presents);
+    fill_segment(child, parent1, parent2, slices, parent_segments_step_2, num_segments, presents);
 
     // Fase 3: Reparo aleatório das lacunas
     int elements_to_fill[N];
