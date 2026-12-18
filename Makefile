@@ -35,3 +35,33 @@ ga-omp:
 
 ga-omp-run:
 	.\ga_omp.exe -method $(M) < data\in\$(IN).tsp > data\out\$(IN)_ga_omp_$(M).tsp.tour
+
+
+
+
+
+main:
+	gcc -Wall -Wextra -O2 -Iheads -Ilib/libseqopt/include -fopenmp \
+		main.c \
+		lib/libseqopt/src/rng.c \
+		lib/libseqopt/src/operators.c \
+		lib/libseqopt/src/sa.c \
+		sources/simulated_annealing.c sources/logger.c sources/path.c sources/tour.c sources/tsp.c \
+		-o main.exe -lm -fopenmp
+
+main-run:
+	.\main.exe -log < data\in\$(IN).tsp > data\out\$(IN)_main_.tsp.tour
+
+
+main2:
+	gcc -Wall -Wextra -O2 -Iheads -Ilib/libseqopt/include -fopenmp \
+		main2.c \
+		lib/libseqopt/src/rng.c \
+		lib/libseqopt/src/operators.c \
+		lib/libseqopt/src/sa.c \
+		lib/libseqopt/src/ga.c \
+		sources/simulated_annealing.c sources/logger.c sources/path.c sources/tour.c sources/tsp.c \
+		-o main2.exe -lm -fopenmp
+
+main2-run:
+	.\main2.exe -log < data\in\$(IN).tsp > data\out\$(IN)_main2_.tsp.tour
