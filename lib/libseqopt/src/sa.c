@@ -56,7 +56,7 @@ void seqopt_simulated_annealing(
             }
         }
 
-        PrintAlways("%d\ttemp=%.6f current_cost=%.4f best_cost=%.4f\n", ++step, temp, current_cost, best_cost);
+        PrintLog("%d\ttemp=%.6f current_cost=%.4f best_cost=%.4f\n", ++step, temp, current_cost, best_cost);
 
         temp *= cooling_rate;
     }

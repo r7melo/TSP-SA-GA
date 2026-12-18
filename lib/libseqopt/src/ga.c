@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "seqopt.h"
+#include "logger.h"
 
 static uint8_t* generate_random_perm(uint64_t *rng, const uint8_t *base, size_t n_nodes) {
     uint8_t *perm = malloc(n_nodes);
@@ -56,6 +57,9 @@ void seqopt_genetic_algorithm(
     }
 
     for (size_t gen = 0; gen < max_generations; gen++) {
+        int good_crossovers = 0;
+        int swaps = 0;
+
         for (size_t idx = 0; idx < population_size; idx++) {
             size_t i1 = (size_t)seqopt_rng_range(rng, 0, (int)population_size);
             size_t i2 = (size_t)seqopt_rng_range(rng, 0, (int)(population_size - 1));
@@ -76,10 +80,15 @@ void seqopt_genetic_algorithm(
 
             double child_fitness = fitness_function(child, n_nodes, fitness_data);
 
+            if (fitness[i1] + fitness[i2] > child_fitness * 2.0) {
+                good_crossovers++;
+            }
+
             if (child_fitness < fitness[idx]) {
                 free(population[idx]);
                 population[idx] = child;
                 fitness[idx] = child_fitness;
+                swaps++;
 
                 if (child_fitness < fitness[best_idx]) {
                     best_idx = idx;
@@ -88,6 +97,8 @@ void seqopt_genetic_algorithm(
                 free(child);
             }
         }
+
+        PrintLog("gen=%-5zu | cross=%3d | swaps=%3d | best=%10.4f\n", gen + 1, good_crossovers, swaps, fitness[best_idx]);
     }
 
     // Escreve a melhor solução encontrada de volta em `nodes`
