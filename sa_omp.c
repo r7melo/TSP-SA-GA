@@ -27,7 +27,7 @@ int main(int argc, char *argv[]) {
     int actual_threads = 0;
     double start = omp_get_wtime();
 
-    #pragma omp parallel
+    #pragma omp parallel shared(chain_bests, actual_threads)
     {
         #pragma omp single
         actual_threads = omp_get_num_threads();

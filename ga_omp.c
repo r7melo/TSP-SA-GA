@@ -26,11 +26,11 @@ int main(int argc, char *argv[]) {
     TSP *tsp = ConstructTSP();
     ReadTSP(tsp, stdin);
 
-    PATH *island_bests[NUM_ISLANDS] = {NULL};
+    PATH *chain_bests[NUM_ISLANDS] = {NULL};
     int actual_threads = 0;
     double start = omp_get_wtime();
 
-    #pragma omp parallel
+    #pragma omp parallel shared(chain_bests, actual_threads)
     {
         #pragma omp single
         actual_threads = omp_get_num_threads();
@@ -39,7 +39,7 @@ int main(int argc, char *argv[]) {
         for (int i = 0; i < NUM_ISLANDS; i++) {
             uint64_t rng = RngSeed(i);
 
-            island_bests[i] = GeneticAlgorithm(
+            chain_bests[i] = GeneticAlgorithm(
                 tsp,
                 POPULATION_SIZE,
                 EPOCHS,
@@ -55,10 +55,10 @@ int main(int argc, char *argv[]) {
     double elapsed = omp_get_wtime() - start;
 
     // Escolhe o melhor resultado entre as ilhas
-    PATH *best_path = island_bests[0];
+    PATH *best_path = chain_bests[0];
     for (int i = 1; i < NUM_ISLANDS; i++) {
-        if (island_bests[i]->total_weight < best_path->total_weight) {
-            best_path = island_bests[i];
+        if (chain_bests[i]->total_weight < best_path->total_weight) {
+            best_path = chain_bests[i];
         }
     }
 
@@ -81,7 +81,7 @@ int main(int argc, char *argv[]) {
     // LIMPANDO ENTIDADES
     DeconstructTOUR(tour);
     for (int i = 0; i < NUM_ISLANDS; i++) {
-        DeconstructPath(island_bests[i]);
+        DeconstructPath(chain_bests[i]);
     }
     DeconstructTSP(tsp);
 
