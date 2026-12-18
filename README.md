@@ -47,6 +47,16 @@ Compilar apenas o Genetic Algorithm:
 make ga
 ```
 
+Compilar apenas o Genetic Algorithm Parallel:
+```
+make sa-omp
+```
+
+Compilar apenas o Genetic Algorithm Parallel:
+```
+make ga-omp
+```
+
 ## Execucao
 
 Simulated Annealing
@@ -57,6 +67,16 @@ make sa-run IN=131
 Genetic Algorithm
 ```
 make ga-run IN=131 M=ox
+```
+
+Simulated Annealing Parallel
+```
+make sa-omp-run IN=131
+```
+
+Genetic Algorithm Parallel
+```
+make ga-omp-run IN=131 M=ox
 ```
 
 - O valor **131** é referente a instância `131.tsp` da pasta `in`, logo pode ser alterado para qualquer outra instância.

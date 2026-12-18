@@ -3,14 +3,15 @@
 #include "error.h"
 #include <string.h>
 #include "logger.h"
+#include "rng.h"
 #include <stdlib.h>
 
 
-PATH *InsertOperator(const PATH *path) {
+PATH *InsertOperator(const PATH *path, uint64_t *rng) {
     size_t n = path->dimension;
 
-    size_t curr_pos = rand() % n;
-    size_t new_pos = rand() % (n - 1);
+    size_t curr_pos = RngInt(rng, n);
+    size_t new_pos = RngInt(rng, n - 1);
     if (new_pos >= curr_pos) new_pos++;
 
     PATH *path_copy = PathCopy(path);
@@ -40,12 +41,12 @@ PATH *InsertOperator(const PATH *path) {
     return path_copy;
 }
 
-PATH *SwapOperator(const PATH *path) {
+PATH *SwapOperator(const PATH *path, uint64_t *rng) {
     size_t n = path->dimension;
 
     // Sorteia i e j garantindo i != j
-    size_t i = rand() % n;
-    size_t j = rand() % (n - 1);
+    size_t i = RngInt(rng, n);
+    size_t j = RngInt(rng, n - 1);
     if (j >= i) j++;
 
     PATH *path_copy = PathCopy(path);
@@ -57,11 +58,11 @@ PATH *SwapOperator(const PATH *path) {
     return path_copy;
 }
 
-PATH *RandomOperator(const PATH *path) {
-    if (rand() % 2 == 0) {
-        return InsertOperator(path);
+PATH *RandomOperator(const PATH *path, uint64_t *rng) {
+    if (RngInt(rng, 2) == 0) {
+        return InsertOperator(path, rng);
     } else {
-        return SwapOperator(path);
+        return SwapOperator(path, rng);
     }
 }
 
@@ -71,7 +72,8 @@ PATH *SimulatedAnnealing(
     double initial_temp, 
     double final_temp, 
     double cooling_rate, 
-    int max_iter_per_temp
+    int max_iter_per_temp,
+    uint64_t *rng
 ) {
     
     if (!tsp || !initial_path || initial_path->dimension < 2) {
@@ -89,13 +91,13 @@ PATH *SimulatedAnnealing(
 
     while (temp > final_temp) {
         for (int iter = 0; iter < max_iter_per_temp; iter++) {
-            PATH *neighbor_path = RandomOperator(current_path);
+            PATH *neighbor_path = RandomOperator(current_path, rng);
             int neighbor_cost = CalculatePathTotalDist(tsp, neighbor_path);
 
             int delta = neighbor_cost - current_cost;
 
             // Critério de Metropolis
-            if (delta < 0 || ((double)rand() / RAND_MAX) < exp(-(double)delta / temp)) {
+            if (delta < 0 || RngDouble(rng) < exp(-(double)delta / temp)) {
                 DeconstructPath(current_path);
                 current_path = neighbor_path;
                 current_cost = neighbor_cost;

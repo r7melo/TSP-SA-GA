@@ -4,6 +4,7 @@
 #include "tsp.h"
 #include "tour.h"
 #include "path.h"
+#include "rng.h"
 #include "logger.h"
 #include "genetic_algorithm.h"
 
@@ -19,6 +20,7 @@
 int main(int argc, char *argv[]) {
     srand(time(NULL));
     EnableLogFromArgs(argc, argv);
+    uint64_t rng = RngSeed(0);
 
     // LEITURA DO ARQUIVO
     TSP *tsp = ConstructTSP();
@@ -31,7 +33,8 @@ int main(int argc, char *argv[]) {
         AG_CUT1,
         AG_CUT2,
         POINTS,
-        NUM_POINTS
+        NUM_POINTS,
+        &rng
     );
 
     // MONTANDO O ARQUIVO

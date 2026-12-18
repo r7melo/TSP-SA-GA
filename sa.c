@@ -6,6 +6,7 @@
 #include "path.h"
 #include "simulated_annealing.h"
 #include "logger.h"
+#include "rng.h"
 
 #define SA_INITIAL_TEMP      1000.0
 #define SA_FINAL_TEMP        0.0001
@@ -16,6 +17,7 @@
 int main(int argc, char *argv[]) {
     srand(time(NULL));
     EnableLogFromArgs(argc, argv);
+    uint64_t rng = RngSeed(0);
 
     // LEITURA DO ARQUIVO
     TSP *tsp = ConstructTSP();
@@ -29,7 +31,8 @@ int main(int argc, char *argv[]) {
         SA_INITIAL_TEMP,
         SA_FINAL_TEMP,
         SA_COOLING_RATE,
-        SA_MAX_ITER_PER_TEMP
+        SA_MAX_ITER_PER_TEMP,
+        &rng
     );
 
     // MONTANDO O ARQUIVO

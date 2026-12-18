@@ -10,6 +10,7 @@ typedef enum {
 } Method;
 
 void PrintLog(const char *format, ...);
+void PrintAlways(const char *format, ...);
 void EnableLogFromArgs(int argc, char *argv[]);
 Method GetMethod(void);
 
