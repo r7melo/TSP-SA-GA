@@ -56,7 +56,7 @@ make sa-run IN=131
 
 Genetic Algorithm
 ```
-make ga-ox-run IN=131 M=ox
+make ga-run IN=131 M=ox
 ```
 
 - O valor **131** é referente a instância `131.tsp` da pasta `in`, logo pode ser alterado para qualquer outra instância.
