@@ -3,7 +3,7 @@ CFLAGS = -Wall -Wextra -O2 -Iheads
 LDFLAGS = -lm
 
 COMMON = sources/logger.c sources/path.c sources/tour.c sources/tsp.c
-GA_SRCS = sources/genetic_algorithm.c sources/genetic_algorithm_ox.c sources/genetic_algorithm_cx.c sources/genetic_algorithm_pmx.c sources/genetic_algorithm_gnx.c
+GA_SRCS = sources/genetic_algorithm.c
 
 METHOD ?= 0
 

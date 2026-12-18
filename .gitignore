@@ -1,0 +1,27 @@
+# Binários e objetos compilados
+*.exe
+*.out
+*.bin
+*.o
+*.obj
+main
+build/
+data/system_info*.txt
+
+# Dados voláteis e resultados de benchmark
+data/out/*.*
+data/results*.csv
+data/out/*
+!data/out/_.tour
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+
+# IDEs e editores
+.vscode/
+.idea/
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
