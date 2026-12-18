@@ -69,7 +69,7 @@ void seqopt_genetic_algorithm(
             if (!child) goto cleanup;
 
             if (mutation) {
-                double roll = (double)seqopt_rng_next(rng) / (double)UINT64_MAX;
+                double roll = seqopt_rng_uniform(rng);
                 if (roll < mutation_rate) {
                     uint8_t *mutated = mutation(rng, child, n_nodes);
                     free(child);
