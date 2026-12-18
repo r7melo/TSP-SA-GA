@@ -5,12 +5,15 @@
 #include "tour.h"
 #include "path.h"
 #include "logger.h"
-#include "genetic_algorithm_gnx.h"
+#include "genetic_algorithm.h"
 
+// Params
 #define POPULATION_SIZE     200
-#define EPOCHS              3000
+#define EPOCHS              1000
 #define POINTS              (float[]){0.4, 0.6, 0.8}
 #define NUM_POINTS          3
+#define AG_CUT1             POINTS[0]
+#define AG_CUT2             POINTS[NUM_POINTS - 1]
 
 
 int main(int argc, char *argv[]) {
@@ -21,10 +24,12 @@ int main(int argc, char *argv[]) {
     TSP *tsp = ConstructTSP();
     ReadTSP(tsp, stdin);
 
-    PATH *best_path = GeneticAlgorithmGNX(
+    PATH *best_path = GeneticAlgorithm(
         tsp,
         POPULATION_SIZE,
         EPOCHS,
+        AG_CUT1,
+        AG_CUT2,
         POINTS,
         NUM_POINTS
     );
